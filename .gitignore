@@ -1,0 +1,17 @@
+# Dữ liệu build / thư mục sinh ra
+apple/node_modules/
+apple/ios/
+apple/www/
+apple/build/
+host/bin/
+host/obj/
+publish/
+*.zip
+*.p8
+*.ipa
+*.app/
+
+# Máy chủ / tệp tạm
+__pycache__/
+*.pyc
+.DS_Store

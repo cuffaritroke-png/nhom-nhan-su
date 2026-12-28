@@ -1,0 +1,49 @@
+# Nhóm Nhân Sự — build iOS lên App Store bằng Codemagic (không cần Mac)
+# Tài liệu thiết lập: APP_STORE.md
+workflows:
+  ios-check:
+    name: Nhóm Nhân Sự · Kiểm tra biên dịch (không cần Apple)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      macos: latest
+      xcode: latest
+    scripts:
+      - name: Biên dịch thử trên simulator
+        script: bash ./apple/scripts/build-ios-check.sh
+    artifacts:
+      - apple/build/ios-check.log
+      - apple/build/NhomNhanSu-sim.zip
+
+  ios-appstore:
+    name: Nhóm Nhân Sự · iOS App Store
+    max_build_duration: 90
+    instance_type: mac_mini_m2
+    environment:
+      macos: latest
+      xcode: latest   # 2026 yêu cầu Xcode 26+ / iOS 26 SDK
+      vars:
+        BUNDLE_ID: com.nhomnhansu.app
+        APP_VERSION: "1.0.0"
+        APP_BUILD: "1"
+      groups:
+        - appstore_ios   # gồm: TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY_B64
+    scripts:
+      - name: Cài đặt & tạo project iOS
+        script: |
+          cd apple
+          npm ci
+          npm run ios:init
+          sed -i '' "s/MARKETING_VERSION = 1.0;/MARKETING_VERSION = $APP_VERSION;/g" ios/App/App.xcodeproj/project.pbxproj
+          sed -i '' "s/CURRENT_PROJECT_VERSION = 1;/CURRENT_PROJECT_VERSION = $APP_BUILD;/g" ios/App/App.xcodeproj/project.pbxproj
+      - name: Ký & xuất IPA App Store
+        script: bash ./apple/scripts/build-ios.sh
+    artifacts:
+      - apple/build/export/*.ipa
+    publishing:
+      scripts:
+        - name: Tải IPA lên App Store Connect
+          script: |
+            export API_PRIVATE_KEYS_DIR="$HOME/.appstoreconnect/private_keys"
+            xcrun altool --upload-package apple/build/export/NhomNhanSu.ipa \
+              --platform ios --api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID"

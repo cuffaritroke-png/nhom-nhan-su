@@ -1,0 +1,16 @@
+{
+  "name": "@nhomnhansu/biometric",
+  "version": "1.0.0",
+  "description": "Khoá ứng dụng bằng Face ID / Touch ID cho Nhóm Nhân Sự",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "ios"],
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    }
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=9.0.0"
+  }
+}

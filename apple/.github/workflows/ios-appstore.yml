@@ -1,0 +1,53 @@
+# Phương án thay thế cho Codemagic: GitHub Actions (macOS runner, không cần Mac)
+# Cần set secrets: TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY_B64
+name: Nhóm Nhân Sự · iOS App Store
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Phiên bản (CFBundleShortVersionString)"
+        required: true
+        default: "1.0.0"
+      build:
+        description: "Số build (CFBundleVersion)"
+        required: true
+        default: "1"
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Cài đặt & tạo project iOS
+        working-directory: apple
+        env:
+          APP_VERSION: ${{ inputs.version }}
+          APP_BUILD: ${{ inputs.build }}
+        run: |
+          npm ci
+          npm run ios:init
+          sed -i '' "s/MARKETING_VERSION = 1.0;/MARKETING_VERSION = $APP_VERSION;/g" ios/App/App.xcodeproj/project.pbxproj
+          sed -i '' "s/CURRENT_PROJECT_VERSION = 1;/CURRENT_PROJECT_VERSION = $APP_BUILD;/g" ios/App/App.xcodeproj/project.pbxproj
+      - name: Ký & xuất IPA
+        env:
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY_B64: ${{ secrets.ASC_PRIVATE_KEY_B64 }}
+        run: bash ./apple/scripts/build-ios.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NhomNhanSu-IPA
+          path: apple/build/export/NhomNhanSu.ipa
+      - name: Tải lên App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          export API_PRIVATE_KEYS_DIR="$HOME/.appstoreconnect/private_keys"
+          xcrun altool --upload-package apple/build/export/NhomNhanSu.ipa \
+            --platform ios --api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID"

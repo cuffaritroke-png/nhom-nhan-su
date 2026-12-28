@@ -1,0 +1,29 @@
+{
+  "appId": "com.nhomnhansu.app",
+  "appName": "Nhóm Nhân Sự",
+  "webDir": "www",
+  "backgroundColor": "#f4f4f6",
+  "ios": {
+    "contentInset": "automatic",
+    "scrollEnabled": true,
+    "backgroundColor": "#f4f4f6"
+  },
+  "plugins": {
+    "PushNotifications": {
+      "presentationOptions": ["badge", "sound", "banner", "list"]
+    },
+    "SplashScreen": {
+      "launchShowDuration": 500,
+      "backgroundColor": "#f4f4f6",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#f4f4f6"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon",
+      "smallIconColor": "#181818"
+    }
+  }
+}

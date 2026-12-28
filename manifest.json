@@ -1,0 +1,17 @@
+{
+  "name": "Nhóm Nhân Sự",
+  "short_name": "Nhóm NS",
+  "description": "Quản lý nhân sự nhiều công ty cho giám đốc nhóm",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f4f6",
+  "theme_color": "#181818",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,68 @@
+NHÓM NHÂN SỰ · Thông tin nộp App Store Connect (Unlisted App)
+=============================================================
+
+Tên ứng dụng (App Name):        Nhóm Nhân Sự
+Phụ đề (Subtitle):              Quản lý nhân sự & thu chi đa công ty
+Bundle ID:                      com.nhomnhansu.app
+Danh mục chính (Category):      Business (Kinh doanh)
+Danh mục phụ:                   Productivity (Năng suất)
+Xếp hạng tuổi (Age Rating):     4+
+Quyền phát hành:                Unlisted App (chỉ người có link trực tiếp mới xem/tải được)
+Ngôn ngữ:                       Tiếng Việt
+URL Chính sách bảo mật:         https://nhansu-anhthu.duckdns.org/privacy.html
+URL Hỗ trợ:                     https://nhansu-anhthu.duckdns.org/privacy.html
+Email liên hệ hỗ trợ:           hub.anhthu.cloud@gmail.com
+Bản quyền:                      © 2026 Nhóm Nhân Sự
+
+--- MÔ TẢ (Description) ---
+Nhóm Nhân Sự là ứng dụng quản lý nhân sự nhẹ dành cho Giám đốc điều hành nhiều công ty, HR, Trưởng phòng và Kế toán. Mọi dữ liệu của nhóm được gom trong một nơi, phân quyền rõ ràng theo vai trò và công ty.
+
+CHỨC NĂNG CHÍNH
+• Tổng quan nhóm: số lượng nhân viên, chấm công, công nợ, chứng từ chờ duyệt và hoạt động gần đây.
+• Công ty & phòng ban: quản lý nhiều công ty, cây phòng ban, ngày trả lương, hạn mức phê duyệt.
+• Nhân viên & hồ sơ: thông tin cá nhân, hợp đồng, tài liệu đính kèm (chụp ảnh hoặc chọn ảnh trực tiếp trên iPhone), lịch sử thay đổi.
+• Chấm công & nghỉ phép: theo dõi đi làm, muộn, vắng, nghỉ phép; duyệt/từ chối đơn nghỉ.
+• Bảng lương: lương cơ bản, phụ cấp, tăng ca, khấu trừ, thực lãnh; xuất phiếu lương CSV.
+• Thu chi & phê duyệt 3 cấp: lập phiếu thu/chi, duyệt theo hạn mức Trưởng phòng / HR / Giám đốc, khoá sổ theo tháng.
+• Công nợ & đối tác: công nợ phải thu/phải trả gắn chứng từ, thu hồi theo thứ tự đến hạn (FIFO), quản lý đối tác.
+• Báo cáo tháng: thu chi, công nợ, nhân sự và lương; xuất CSV để chia sẻ qua iPhone.
+• Bảo mật: mở khoá bằng Face ID / Touch ID, che nội dung khi chuyển ứng dụng, xoá tài khoản ngay trong app.
+• Thông báo: nhận cảnh báo khi có phiếu chi hoặc đơn nghỉ phép chờ duyệt.
+
+PHÂN QUYỀN THEO VAI TRÒ
+• Giám đốc: toàn quyền, duyệt mọi cấp.
+• HR: nhân sự, chấm công, lương, thu chi đến hạn mức, thiết lập nhóm.
+• Trưởng phòng: nhân viên & chấm công trong phòng ban phụ trách.
+• Kế toán: thu chi, chứng từ, công nợ, đối tác, báo cáo (không xem lương/hồ sơ nhân sự).
+
+BẢN DEMO
+Mở ứng dụng → bấm «Xem bản demo» để dùng thử toàn bộ chức năng với dữ liệu mẫu, không đụng tới dữ liệu thật của nhóm.
+
+--- TỪ KHOÁ (Keywords, tối đa 100 ký tự) ---
+nhan su,quan ly,nhan vien,luong,cham cong,thu chi,cong no,doanh nghiep,ke toan
+
+--- PROMOTIONAL TEXT ---
+Quản lý nhân sự, lương, thu chi và công nợ nhiều công ty trên iPhone.
+
+--- GHI CHÚ CHO NGƯỜI DUYỆT (Review Notes) ---
+Xin chào nhóm App Review,
+
+Ứng dụng Nhóm Nhân Sự phục vụ quản lý nhân sự nội bộ của một nhóm công ty tại Việt Nam. Để kiểm tra đầy đủ chức năng mà không cần tài khoản thật, vui lòng làm theo các bước sau:
+
+1. Mở ứng dụng. Trên màn hình đăng nhập, bấm nút «Xem bản demo» (không cần nhập email/mật khẩu).
+2. Bản demo dùng dữ liệu mẫu có sẵn trong ứng dụng, hoàn toàn tách biệt với dữ liệu thật: không gọi mạng, không đọc/ghi dữ liệu của người dùng thật.
+3. Thử các màn: Tổng quan nhóm, Danh sách nhân viên + Hồ sơ (có nút chụp/chọn ảnh đính kèm), Chấm công & nghỉ phép (duyệt đơn), Bảng lương, Thu chi & duyệt (duyệt phiếu 3 cấp), Công nợ & đối tác, Báo cáo tháng (xuất CSV qua hộp chia sẻ iOS).
+4. Menu tài khoản (góc dưới bên trái) có «Chính sách bảo mật» và «Xoá tài khoản của tôi» (xoá tài khoản trực tiếp trong ứng dụng).
+5. Ứng dụng dùng các tính năng native của iOS: Face ID / Touch ID mở khoá (LocalAuthentication), Privacy Screen khi chuyển app, Camera/Thư viện ảnh đính kèm hồ sơ, Share Sheet khi xuất CSV, Browser để mở tài liệu/Chính sách bảo mật, APNs push notification khi có phiếu hoặc đơn chờ duyệt và Local Notification nhắc kiểm tra công việc buổi sáng.
+
+Chính sách bảo mật công khai: https://nhansu-anhthu.duckdns.org/privacy.html
+Liên hệ hỗ trợ: hub.anhthu.cloud@gmail.com
+
+Cảm ơn nhóm duyệt ứng dụng!
+
+--- ẢNH CHỤP (Screenshots) ---
+Bắt buộc (2026): iPhone Dynamic Island medium 1206 × 2622 (hoặc 1179 × 2556)
+Khuyến nghị thêm: iPhone 6.9" 1320 × 2868
+Không cần ảnh iPad (ứng dụng chỉ hỗ trợ iPhone, TARGETED_DEVICE_FAMILY = 1).
+Tệp đặt tại: apple/appstore/shot-*.png
+Icon App Store: apple/appstore/app-icon-1024.png (1024 × 1024, RGB, không alpha)
