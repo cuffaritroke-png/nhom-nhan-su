@@ -44,6 +44,9 @@ workflows:
       scripts:
         - name: Tải IPA lên App Store Connect
           script: |
-            export API_PRIVATE_KEYS_DIR="$HOME/.appstoreconnect/private_keys"
-            xcrun altool --upload-package apple/build/export/NhomNhanSu.ipa \
-              --platform ios --api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID"
+            mkdir -p "$HOME/.appstoreconnect/private_keys"
+            echo "$ASC_PRIVATE_KEY_B64" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+            app-store-connect publish \
+              --path apple/build/export/NhomNhanSu.ipa \
+              --key-id "$ASC_KEY_ID" \
+              --issuer-id "$ASC_ISSUER_ID"

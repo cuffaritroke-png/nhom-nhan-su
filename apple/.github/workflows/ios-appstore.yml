@@ -48,6 +48,10 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
         run: |
-          export API_PRIVATE_KEYS_DIR="$HOME/.appstoreconnect/private_keys"
-          xcrun altool --upload-package apple/build/export/NhomNhanSu.ipa \
-            --platform ios --api-key "$ASC_KEY_ID" --api-issuer "$ASC_ISSUER_ID"
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          echo "${{ secrets.ASC_PRIVATE_KEY_B64 }}" | base64 --decode > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          xcrun altool --upload-app \
+            --type ios \
+            --file apple/build/export/NhomNhanSu.ipa \
+            --api-key "$ASC_KEY_ID" \
+            --api-issuer "$ASC_ISSUER_ID"
