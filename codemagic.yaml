@@ -15,6 +15,24 @@ workflows:
       - apple/build/ios-check.log
       - apple/build/NhomNhanSu-sim.zip
 
+  ios-ipa:
+    name: Nhóm Nhân Sự · IPA để tự ký (không cần Apple)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      node: 24
+      xcode: latest
+    scripts:
+      - name: Cài đặt & tạo project iOS
+        script: |
+          cd apple
+          npm ci
+          npm run ios:init
+      - name: Build IPA chưa ký
+        script: bash ./apple/scripts/build-unsigned-ipa.sh
+    artifacts:
+      - apple/build/NhomNhanSu-unsigned.ipa
+
   ios-appstore:
     name: Nhóm Nhân Sự · iOS App Store
     max_build_duration: 90
