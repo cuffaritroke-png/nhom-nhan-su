@@ -6,7 +6,7 @@ workflows:
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
-      macos: latest
+      node: v24.21.0
       xcode: latest
     scripts:
       - name: Biên dịch thử trên simulator
@@ -20,7 +20,7 @@ workflows:
     max_build_duration: 90
     instance_type: mac_mini_m2
     environment:
-      macos: latest
+      node: v24.21.0
       xcode: latest   # 2026 yêu cầu Xcode 26+ / iOS 26 SDK
       vars:
         BUNDLE_ID: com.nhomnhansu.app
